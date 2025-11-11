@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="panel">
+      <div class="panel-title">Notificaciones</div>
+      <ul class="list-group list-group-flush small">
+        <li class="list-group-item">Equipo RX-12 requiere mantención</li>
+        <li class="list-group-item">Stock bajo: Bomba tipo A</li>
+        <li class="list-group-item">Ticket #102 asignado</li>
+      </ul>
+      <div class="panel-pager">
+        <button class="btn btn-sm btn-light">&laquo;</button>
+        <button class="btn btn-sm btn-light">&lsaquo;</button>
+        <button class="btn btn-sm btn-light">&rsaquo;</button>
+        <button class="btn btn-sm btn-light">&raquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="panel">
+      <div class="panel-title">Tickets</div>
+      <div class="ticket-list">
+        {% for i in 1|make_list %}{% endfor %}
+        <div class="ticket-item"><span>Tipo 1</span><span class="badge status-open">abierto</span></div>
+        <div class="ticket-item"><span>Tipo 2</span><span class="badge status-closed">cerrado</span></div>
+        <div class="ticket-item"><span>Tipo 3</span><span class="badge status-open">abierto</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="panel">
+      <a class="big-action btn btn-outline-inacap w-100 mb-3" href="{% url 'equipos_list' %}">Gestión de Equipos</a>
+      <a class="big-action btn btn-outline-inacap w-100 mb-3" href="{% url 'tickets_list' %}">Gestión de Tickets</a>
+      <a class="big-action btn btn-outline-inacap w-100" href="{% url 'repuestos_list' %}">Gestión de Stock</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,109 @@
+:root{
+    --ina-red:#e53935;
+    --ina-red-dark:#c62828;
+    --ina-gray-100:#f6f7f9;
+    --ina-gray-200:#eff1f4;
+    --ina-gray-600:#6b7280;
+    --ina-ink:#222;
+}
+
+*{ box-sizing:border-box; }
+body.bg-app{
+    background: var(--ina-gray-100) url('../img/bg_cubos.webp') no-repeat left top / cover fixed;
+    min-height:100vh;
+    color: var(--ina-ink);
+}
+
+/* barra superior */
+.topbar{
+    background:#fff;
+    position:sticky; top:0; z-index:1000;
+    padding:.6rem 0;
+}
+.topbar .nav-link{ color:#444; font-weight:500; }
+.topbar .nav-link:hover{ color:var(--ina-red); }
+.logo-inacap{ height:28px; }
+
+/* hoja central */
+.paper{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(130%) blur(2px);
+    border:1px solid #e6e8ec;
+    border-radius:14px;
+    min-height:68vh;
+    padding:1.25rem;
+    box-shadow:0 8px 22px rgba(15,15,20,.06);
+}
+
+/* paneles tipo mockup */
+.panel{
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:1rem;
+    box-shadow:0 6px 16px rgba(20,20,25,.06);
+}
+.panel-soft{
+    background:#f4f1f1;
+    border-color:#eadcdc;
+}
+.panel-title{
+    font-weight:800;
+    font-size:1.2rem;
+    margin-bottom:.75rem;
+}
+
+/* botones */
+.btn-inacap{
+    background:var(--ina-red);
+    border-color:var(--ina-red);
+    color:#fff;
+}
+.btn-inacap:hover{ background:var(--ina-red-dark); border-color:var(--ina-red-dark); color:#fff; }
+
+.btn-outline-inacap{
+    border-color:var(--ina-red);
+    color:var(--ina-red);
+}
+.btn-outline-inacap:hover{
+    background:var(--ina-red);
+    color:#fff;
+}
+
+/* login */
+.login-wrap{ min-height:70vh; }
+.login-art{
+    background: url('../img/bg_cubos.webp') center/cover no-repeat;
+    height:100%; border-right:1px solid #eee;
+}
+.login-card{ width:min(420px, 92vw); border-radius:14px; }
+
+/* listados y badges */
+.ticket-list{ background:#fff; border:1px solid #eee; border-radius:10px; padding:.5rem; height:360px; overflow:auto; }
+.ticket-item{ display:flex; align-items:center; justify-content:space-between; padding:.5rem .6rem; border-bottom:1px dashed #e6e6e6; }
+.badge.status-open{ background:#ffdd57; color:#5a4a00; }
+.badge.status-closed{ background:#8ad28a; color:#104a10; }
+
+/* tablas */
+.table thead th{ font-weight:700; }
+.table>tbody>tr>td, .table>thead>tr>th{ vertical-align:middle; }
+
+/* “botonazos” del panel derecho */
+.big-action{ font-weight:700; padding:.9rem 1rem; border-width:2px; }
+
+/* paginador tipo mockup */
+.panel-pager{ display:flex; gap:.25rem; padding-top:.5rem; }
+
+/* RESPONSIVE */
+@media (max-width: 992px){
+    .nav.nav-underline{ display:none !important; }
+    .paper{ padding:.9rem; }
+}
+
+@media (max-width: 576px){
+    .logo-inacap{ height:24px; }
+    .login-card{ width:95vw; }
+    .panel{ padding:.75rem; }
+    .big-action{ padding:.75rem .9rem; }
+    .ticket-list{ height:280px; }
+}

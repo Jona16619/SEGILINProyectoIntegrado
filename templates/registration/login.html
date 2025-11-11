@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+<div class="row g-0 login-wrap">
+  <!-- Fondo con figuras a la izquierda -->
+  <div class="col-12 col-lg-7 d-none d-lg-block">
+    <div class="login-art"></div>
+  </div>
+
+  <!-- Card de Login a la derecha -->
+  <div class="col-12 col-lg-5 d-flex align-items-center justify-content-center">
+    <div class="card login-card shadow-sm border-danger-subtle">
+      <div class="card-header bg-white text-center">
+        <h5 class="fw-bold text-dark mb-0">Login</h5>
+      </div>
+      <div class="card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Email / Usuario</label>
+            <input type="text" name="username" class="form-control" placeholder="ingrese mail" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" placeholder="******" required>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3 small">
+            <a href="#" class="link-danger text-decoration-none">Recuperar clave</a>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="keep">
+              <label class="form-check-label" for="keep">Mantener sesión iniciada</label>
+            </div>
+          </div>
+          <button class="btn btn-inacap w-100" type="submit">Iniciar sesión</button>
+        </form>
+        {% if form.errors or form.non_field_errors %}
+          <p class="text-danger small mt-3 mb-0">Credenciales inválidas.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

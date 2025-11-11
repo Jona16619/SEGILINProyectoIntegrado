@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12 col-lg-3 order-2 order-lg-1">
+    <button class="btn btn-inacap w-100 mb-3" onclick="location.href='{% url 'tickets_create' %}'">Crear</button>
+    <!-- mini filtro -->
+    <form method="get" class="card card-body p-3 shadow-sm">
+      <label class="form-label small">Buscar</label>
+      <input class="form-control form-control-sm mb-2" name="q" value="{{ q }}">
+      <button class="btn btn-outline-inacap btn-sm w-100">Filtrar</button>
+    </form>
+  </div>
+
+  <div class="col-12 col-lg-9 order-1 order-lg-2">
+    <div class="panel panel-soft">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h5 class="mb-0 fw-bold">Tickets</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Código</th><th>Equipo</th><th>Tipo</th><th>Cantidad</th>
+              <th>Asignado</th><th>Estado</th><th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for it in items %}
+            <tr>
+              <td>{{ it.codigo }}</td>
+              <td>{{ it.equipo }}</td>
+              <td>{{ it.tipo }}</td>
+              <td>{{ it.cantidad }}</td>
+              <td>{{ it.asignado_a }}</td>
+              <td>
+                {% if it.estado == 'abierto' %}
+                  <span class="badge status-open">Abierto</span>
+                {% else %}
+                  <span class="badge status-closed">Cerrado</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                {% if it.estado == 'abierto' %}
+                  {% if user.is_superuser or user.groups.all.0.name == 'Técnico' %}
+                    <a href="{% url 'tickets_close' it.pk %}" class="btn btn-sm btn-outline-inacap">Cerrar</a>
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">Sin tickets</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
